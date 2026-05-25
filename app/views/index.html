@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - NEON RENTAL CARS{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Miami night drive club</p>
+        <h1>Descapotables de lujo bajo neon sunset</h1>
+        <p class="hero-text">
+            Renta autos premium para recorrer la costa con energia Vice City:
+            palmeras, velocidad, playa y una flota lista para brillar de noche.
+        </p>
+        <div class="hero-actions">
+            <a class="button-neon" href="{{ url_for('cars.list_available_cars') }}">Ver disponibles</a>
+            <a class="button-outline" href="{{ url_for('cars.analytics') }}">Ver dashboard</a>
+        </div>
+        <div class="hero-metrics">
+            <span><strong>24/7</strong> Night drive</span>
+            <span><strong>Miami</strong> Luxury fleet</span>
+            <span><strong>Neon</strong> Convertibles</span>
+        </div>
+    </div>
+</section>
+
+<section class="feature-strip">
+    <article>
+        <span>01</span>
+        <h2>Sunset booking</h2>
+        <p>Flota seleccionada para playa, ciudad y rutas nocturnas.</p>
+    </article>
+    <article>
+        <span>02</span>
+        <h2>Premium cockpit</h2>
+        <p>Autos con presencia deportiva, interiores modernos y alto impacto visual.</p>
+    </article>
+    <article>
+        <span>03</span>
+        <h2>Live analytics</h2>
+        <p>Dashboard para entender rentabilidad, demanda y disponibilidad.</p>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,654 @@
+:root {
+    --bg: #07030a;
+    --bg-2: #170611;
+    --panel: rgba(28, 12, 22, 0.72);
+    --panel-strong: rgba(50, 16, 31, 0.86);
+    --text: #fff5f7;
+    --muted: #d7a7b2;
+    --red: #ff244d;
+    --pink: #ff2fd6;
+    --orange: #ff7a18;
+    --cyan: #00e5ff;
+    --green: #56ff9a;
+    --line: rgba(255, 122, 24, 0.24);
+    --glass: rgba(255, 255, 255, 0.08);
+    --shadow-red: 0 0 34px rgba(255, 36, 77, 0.32);
+    --shadow-pink: 0 0 34px rgba(255, 47, 214, 0.28);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        linear-gradient(135deg, rgba(255, 36, 77, 0.16), transparent 34rem),
+        linear-gradient(315deg, rgba(255, 122, 24, 0.15), transparent 34rem),
+        linear-gradient(180deg, var(--bg), #12050d 48%, #08030a);
+    overflow-x: hidden;
+}
+
+body::before {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    content: "";
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 82%, transparent);
+}
+
+body::after {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: -1;
+    height: 38vh;
+    content: "";
+    background: linear-gradient(to top, rgba(255, 36, 77, 0.18), transparent);
+    pointer-events: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem clamp(1rem, 4vw, 4rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(8, 3, 10, 0.74);
+    backdrop-filter: blur(18px);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 0;
+}
+
+.brand-mark {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    color: #12030a;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    box-shadow: var(--shadow-red);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.nav a {
+    min-height: 36px;
+    padding: 0.55rem 0.85rem;
+    color: var(--muted);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: 180ms ease;
+}
+
+.nav a:hover {
+    color: var(--text);
+    background: rgba(255, 36, 77, 0.18);
+    box-shadow: 0 0 18px rgba(255, 36, 77, 0.2);
+}
+
+.hero {
+    position: relative;
+    display: grid;
+    min-height: calc(100vh - 73px);
+    align-items: center;
+    padding: clamp(2rem, 7vw, 6rem);
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(7, 3, 10, 0.95) 0%, rgba(7, 3, 10, 0.82) 34%, rgba(7, 3, 10, 0.18) 100%),
+        linear-gradient(0deg, rgba(7, 3, 10, 0.98), transparent 34%),
+        url("../img/miami-night-drive.png") center right / cover no-repeat;
+}
+
+.hero::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 11rem;
+    content: "";
+    background:
+        linear-gradient(180deg, transparent, rgba(7, 3, 10, 0.96)),
+        repeating-linear-gradient(0deg, rgba(255, 47, 214, 0.18) 0 2px, transparent 2px 15px);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 790px;
+    animation: fadeUp 700ms ease both;
+}
+
+.eyebrow {
+    display: inline-flex;
+    margin: 0 0 1rem;
+    padding: 0.45rem 0.75rem;
+    color: #ffd4df;
+    border: 1px solid rgba(255, 122, 24, 0.34);
+    border-radius: 999px;
+    background: rgba(255, 122, 24, 0.12);
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 0;
+    max-width: 960px;
+    font-size: clamp(2.6rem, 7vw, 6.8rem);
+    line-height: 0.92;
+    text-wrap: balance;
+    text-shadow: 0 0 40px rgba(255, 36, 77, 0.28);
+}
+
+.hero-text,
+.section-copy {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.hero-text {
+    max-width: 620px;
+    margin: 1.25rem 0 2rem;
+    font-size: 1.13rem;
+}
+
+.button-neon,
+.button-outline,
+.button-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 8px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 180ms ease;
+}
+
+.button-neon {
+    color: #14040a;
+    border: 1px solid rgba(255, 122, 24, 0.74);
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    box-shadow: var(--shadow-red);
+}
+
+.button-neon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 38px rgba(255, 122, 24, 0.48);
+}
+
+.button-outline {
+    color: #ffd9e4;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.button-outline:hover {
+    color: var(--text);
+    border-color: rgba(255, 47, 214, 0.64);
+    background: rgba(255, 47, 214, 0.13);
+    box-shadow: var(--shadow-pink);
+}
+
+.button-danger {
+    color: #fff3f6;
+    border: 1px solid rgba(255, 36, 77, 0.5);
+    background: rgba(255, 36, 77, 0.13);
+}
+
+.button-danger:hover {
+    background: rgba(255, 36, 77, 0.22);
+    box-shadow: var(--shadow-red);
+}
+
+.hero-actions,
+.section-actions,
+.card-actions,
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    max-width: 700px;
+    margin-top: 2.5rem;
+}
+
+.hero-metrics span,
+.feature-strip article,
+.car-card,
+.chart-card,
+.kpi-card,
+.car-form {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--panel);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.hero-metrics span {
+    padding: 1rem;
+    border-radius: 8px;
+    color: var(--muted);
+}
+
+.hero-metrics strong {
+    display: block;
+    color: var(--text);
+    font-size: 1.3rem;
+}
+
+.feature-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    width: min(1180px, calc(100% - 2rem));
+    margin: -4rem auto 4rem;
+    position: relative;
+    z-index: 3;
+}
+
+.feature-strip article {
+    min-height: 190px;
+    padding: 1.25rem;
+    border-radius: 8px;
+}
+
+.feature-strip span {
+    color: var(--orange);
+    font-weight: 900;
+}
+
+.feature-strip h2 {
+    margin: 1.6rem 0 0.6rem;
+}
+
+.feature-strip p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.page-section {
+    width: min(1180px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4rem) 0;
+}
+
+.section-heading {
+    margin-bottom: 2rem;
+}
+
+.section-heading h1 {
+    margin-bottom: 1rem;
+}
+
+.dashboard-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.1rem;
+}
+
+.car-card {
+    position: relative;
+    min-height: 360px;
+    padding: 1.15rem;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 180ms ease;
+}
+
+.car-card::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background:
+        linear-gradient(135deg, rgba(255, 36, 77, 0.22), transparent 42%),
+        linear-gradient(315deg, rgba(0, 229, 255, 0.1), transparent 44%);
+    pointer-events: none;
+}
+
+.car-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.car-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 122, 24, 0.56);
+    box-shadow: 0 26px 80px rgba(255, 36, 77, 0.2);
+}
+
+.car-card-header,
+.chart-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.status {
+    color: var(--green);
+}
+
+.status-off {
+    color: var(--pink);
+}
+
+.car-card h2 {
+    margin: 1.4rem 0 0;
+    font-size: 1.8rem;
+}
+
+.car-model {
+    margin: 0.35rem 0 1rem;
+    color: #ffd0dd;
+}
+
+.car-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+}
+
+.car-tags span {
+    padding: 0.35rem 0.55rem;
+    color: #ffd9e4;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.8rem;
+}
+
+.car-details {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0;
+}
+
+.car-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.car-details dt {
+    color: var(--muted);
+}
+
+.car-details dd {
+    margin: 0;
+    font-weight: 900;
+}
+
+.card-actions {
+    margin-top: 1.25rem;
+}
+
+.card-actions form {
+    margin: 0;
+}
+
+.empty-state {
+    color: var(--muted);
+}
+
+.car-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 860px;
+    padding: 1.25rem;
+    border-radius: 8px;
+}
+
+.car-form label {
+    display: grid;
+    gap: 0.45rem;
+    color: #ffc5d1;
+    font-weight: 900;
+}
+
+.car-form input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 0.85rem;
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(8, 3, 10, 0.84);
+}
+
+.car-form input:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 18px rgba(255, 122, 24, 0.28);
+}
+
+.check-label {
+    display: flex;
+    align-items: center;
+}
+
+.check-label input {
+    width: auto;
+    min-height: auto;
+}
+
+.form-actions,
+.check-label {
+    grid-column: 1 / -1;
+}
+
+.form-error {
+    max-width: 860px;
+    padding: 0.9rem 1rem;
+    color: #ffd8f7;
+    border: 1px solid rgba(255, 36, 77, 0.45);
+    border-radius: 8px;
+    background: rgba(255, 36, 77, 0.14);
+}
+
+.analytics-page {
+    padding-top: 3rem;
+}
+
+.kpi-grid,
+.dashboard-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 1rem;
+}
+
+.kpi-card {
+    min-height: 130px;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.kpi-card span {
+    color: var(--muted);
+    font-weight: 900;
+}
+
+.kpi-card strong {
+    display: block;
+    margin-top: 1.5rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+}
+
+.dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chart-card {
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.chart-wide {
+    grid-column: span 2;
+}
+
+.chart-heading {
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.chart-heading h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.1rem;
+}
+
+.chart-heading span {
+    color: var(--orange);
+    font-weight: 900;
+}
+
+.chart-body {
+    position: relative;
+    width: 100%;
+    height: 310px;
+    max-height: 310px;
+    overflow: hidden;
+}
+
+.chart-body canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 310px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 920px) {
+    .site-header,
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nav {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .hero {
+        min-height: 820px;
+        background:
+            linear-gradient(180deg, rgba(7, 3, 10, 0.66), rgba(7, 3, 10, 0.98)),
+            url("../img/miami-night-drive.png") center / cover no-repeat;
+    }
+
+    .feature-strip,
+    .kpi-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-wide {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero {
+        padding: 2rem 1rem;
+    }
+
+    .hero-metrics,
+    .car-form {
+        grid-template-columns: 1fr;
+    }
+
+    .button-neon,
+    .button-outline,
+    .button-danger,
+    .section-actions a,
+    .card-actions a,
+    .card-actions button {
+        width: 100%;
+    }
+
+    .chart-card {
+        min-height: auto;
+    }
+
+    .chart-body {
+        height: 260px;
+        max-height: 260px;
+    }
+}

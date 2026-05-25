@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Analiticas - NEON RENTAL CARS{% endblock %}
+
+{% block content %}
+<section class="page-section analytics-page">
+    <div class="section-heading dashboard-heading">
+        <div>
+            <p class="eyebrow">Miami performance room</p>
+            <h1>Analiticas de flota</h1>
+            <p class="section-copy">Metricas simuladas para tomar decisiones de disponibilidad, precios y demanda.</p>
+        </div>
+        <a class="button-neon" href="{{ url_for('cars.list_cars') }}">Gestionar autos</a>
+    </div>
+
+    <div class="kpi-grid">
+        <article class="kpi-card">
+            <span>Flota total</span>
+            <strong>{{ dashboard.kpis.total_cars }}</strong>
+        </article>
+        <article class="kpi-card">
+            <span>Disponibles</span>
+            <strong>{{ dashboard.kpis.available_count }}</strong>
+        </article>
+        <article class="kpi-card">
+            <span>Ingresos simulados</span>
+            <strong>${{ "%.0f"|format(dashboard.kpis.total_income) }}</strong>
+        </article>
+        <article class="kpi-card">
+            <span>Precio promedio</span>
+            <strong>${{ "%.0f"|format(dashboard.kpis.average_price) }}</strong>
+        </article>
+    </div>
+
+    <div class="dashboard-grid">
+        <article class="chart-card chart-wide">
+            <div class="chart-heading">
+                <h2>Autos mas alquilados</h2>
+                <span>Top demanda</span>
+            </div>
+            <div class="chart-body">
+                <canvas id="topRentedChart"></canvas>
+            </div>
+        </article>
+
+        <article class="chart-card">
+            <div class="chart-heading">
+                <h2>Disponibilidad actual</h2>
+                <span>Estado flota</span>
+            </div>
+            <div class="chart-body">
+                <canvas id="availabilityChart"></canvas>
+            </div>
+        </article>
+
+        <article class="chart-card">
+            <div class="chart-heading">
+                <h2>Alquileres por marca</h2>
+                <span>Market pull</span>
+            </div>
+            <div class="chart-body">
+                <canvas id="brandChart"></canvas>
+            </div>
+        </article>
+
+        <article class="chart-card">
+            <div class="chart-heading">
+                <h2>Alquileres por color</h2>
+                <span>Estetica Miami</span>
+            </div>
+            <div class="chart-body">
+                <canvas id="colorChart"></canvas>
+            </div>
+        </article>
+
+        <article class="chart-card">
+            <div class="chart-heading">
+                <h2>Alquileres por temporada</h2>
+                <span>Season pulse</span>
+            </div>
+            <div class="chart-body">
+                <canvas id="seasonChart"></canvas>
+            </div>
+        </article>
+
+        <article class="chart-card chart-wide">
+            <div class="chart-heading">
+                <h2>Autos mas rentables</h2>
+                <span>Ingresos simulados</span>
+            </div>
+            <div class="chart-body">
+                <canvas id="profitChart"></canvas>
+            </div>
+        </article>
+
+        <article class="chart-card chart-wide">
+            <div class="chart-heading">
+                <h2>Autos mas populares</h2>
+                <span>Luxury score</span>
+            </div>
+            <div class="chart-body">
+                <canvas id="popularChart"></canvas>
+            </div>
+        </article>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const dashboard = {{ dashboard|tojson }};
+    const chartColors = ["#ff244d", "#ff7a18", "#ff2fd6", "#00e5ff", "#ffd166", "#56ff9a", "#8b5cf6"];
+
+    Chart.defaults.color = "#f7d9df";
+    Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
+    Chart.defaults.plugins.legend.labels.boxWidth = 12;
+
+    function neonGradient(ctx, top, bottom) {
+        const gradient = ctx.createLinearGradient(0, 0, 0, 320);
+        gradient.addColorStop(0, top);
+        gradient.addColorStop(1, bottom);
+        return gradient;
+    }
+
+    function barChart(id, labels, values, label, horizontal = false) {
+        const canvas = document.getElementById(id);
+        const ctx = canvas.getContext("2d");
+        return new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels,
+                datasets: [{
+                    label,
+                    data: values,
+                    backgroundColor: neonGradient(ctx, "rgba(255, 36, 77, 0.92)", "rgba(255, 122, 24, 0.38)"),
+                    borderColor: "#ff8a3d",
+                    borderWidth: 1,
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                indexAxis: horizontal ? "y" : "x",
+                responsive: true,
+                maintainAspectRatio: false,
+                resizeDelay: 120,
+                animation: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { color: "rgba(255,255,255,0.07)" } },
+                    y: { grid: { color: "rgba(255,255,255,0.07)" } }
+                }
+            }
+        });
+    }
+
+    function doughnutChart(id, labels, values) {
+        return new Chart(document.getElementById(id), {
+            type: "doughnut",
+            data: {
+                labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: chartColors,
+                    borderColor: "rgba(255,255,255,0.16)",
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                resizeDelay: 120,
+                animation: false,
+                cutout: "68%",
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+    }
+
+    barChart("topRentedChart", dashboard.top_rented.labels, dashboard.top_rented.values, "Alquileres", true);
+    doughnutChart("availabilityChart", dashboard.availability.labels, dashboard.availability.values);
+    barChart("brandChart", dashboard.rentals_by_brand.labels, dashboard.rentals_by_brand.values, "Alquileres");
+    doughnutChart("colorChart", dashboard.rentals_by_color.labels, dashboard.rentals_by_color.values);
+    barChart("seasonChart", dashboard.rentals_by_season.labels, dashboard.rentals_by_season.values, "Alquileres");
+    barChart("profitChart", dashboard.top_profitable.labels, dashboard.top_profitable.values, "Ingresos", true);
+    barChart("popularChart", dashboard.popular.labels, dashboard.popular.values, "Popularidad", true);
+</script>
+{% endblock %}

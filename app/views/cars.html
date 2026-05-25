@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Autos - NEON RENTAL CARS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="section-heading">
+        <p class="eyebrow">Catalogo activo</p>
+        <h1>{% if only_available %}Autos disponibles{% else %}Administrar autos{% endif %}</h1>
+        <p class="section-copy">Flota retro futurista para playa, sunset tours y night drives premium.</p>
+        <div class="section-actions">
+            <a class="button-neon" href="{{ url_for('cars.new_car') }}">Agregar auto</a>
+            <a class="button-outline" href="{{ url_for('cars.list_available_cars') }}">Solo disponibles</a>
+            <a class="button-outline" href="{{ url_for('cars.list_cars') }}">Ver todos</a>
+            <a class="button-outline" href="{{ url_for('cars.analytics') }}">Analiticas</a>
+        </div>
+    </div>
+
+    <div class="car-grid">
+        {% for car in cars %}
+        <article class="car-card">
+            <div class="car-card-header">
+                <span class="car-id">ID {{ car.id }}</span>
+                {% if car.available %}
+                <span class="status">Disponible</span>
+                {% else %}
+                <span class="status status-off">No disponible</span>
+                {% endif %}
+            </div>
+            <h2>{{ car.brand }}</h2>
+            <p class="car-model">{{ car.model }}</p>
+            <div class="car-tags">
+                <span>{{ car.color }}</span>
+                <span>{{ car.body_type }}</span>
+                <span>{{ car.season }}</span>
+            </div>
+            <dl class="car-details">
+                <div>
+                    <dt>Anio</dt>
+                    <dd>{{ car.year }}</dd>
+                </div>
+                <div>
+                    <dt>Precio por dia</dt>
+                    <dd>${{ "%.2f"|format(car.price_per_day) }}</dd>
+                </div>
+                <div>
+                    <dt>Alquileres</dt>
+                    <dd>{{ car.rentals_count }}</dd>
+                </div>
+                <div>
+                    <dt>Popularidad</dt>
+                    <dd>{{ car.popularity_score }}%</dd>
+                </div>
+            </dl>
+            <div class="card-actions">
+                <a class="button-outline" href="{{ url_for('cars.edit_car', car_id=car.id) }}">Editar</a>
+                <form action="{{ url_for('cars.delete_car', car_id=car.id) }}" method="post">
+                    <button class="button-danger" type="submit">Eliminar</button>
+                </form>
+            </div>
+        </article>
+        {% else %}
+        <p class="empty-state">No hay autos cargados en este momento.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

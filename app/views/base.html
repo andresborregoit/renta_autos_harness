@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NEON RENTAL CARS{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('cars.home') }}">
+            <span class="brand-mark">NR</span>
+            <span>NEON RENTAL CARS</span>
+        </a>
+        <nav class="nav">
+            <a href="{{ url_for('cars.home') }}">Inicio</a>
+            <a href="{{ url_for('cars.list_cars') }}">Autos</a>
+            <a href="{{ url_for('cars.analytics') }}">Analiticas</a>
+            <a href="{{ url_for('cars.new_car') }}">Nuevo auto</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

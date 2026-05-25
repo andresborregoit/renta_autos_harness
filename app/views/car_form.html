@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if car %}Editar auto{% else %}Nuevo auto{% endif %} - NEON RENTAL CARS
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="section-heading">
+        <p class="eyebrow">Panel CRUD</p>
+        <h1>{% if car %}Editar auto{% else %}Nuevo auto{% endif %}</h1>
+    </div>
+
+    {% if error %}
+    <p class="form-error">{{ error }}</p>
+    {% endif %}
+
+    <form class="car-form" action="{% if car %}{{ url_for('cars.update_car', car_id=car.id) }}{% else %}{{ url_for('cars.create_car') }}{% endif %}" method="post">
+        <label>
+            Marca
+            <input type="text" name="brand" value="{{ car.brand if car else '' }}" required>
+        </label>
+
+        <label>
+            Modelo
+            <input type="text" name="model" value="{{ car.model if car else '' }}" required>
+        </label>
+
+        <label>
+            Anio
+            <input type="number" name="year" value="{{ car.year if car else '2026' }}" min="2000" required>
+        </label>
+
+        <label>
+            Precio por dia
+            <input type="number" name="price_per_day" value="{{ car.price_per_day if car else '100' }}" min="1" step="0.01" required>
+        </label>
+
+        <label>
+            Color
+            <input type="text" name="color" value="{{ car.color if car else 'Rojo Sunset' }}" required>
+        </label>
+
+        <label>
+            Tipo
+            <input type="text" name="body_type" value="{{ car.body_type if car else 'Descapotable' }}" required>
+        </label>
+
+        <label>
+            Temporada fuerte
+            <input type="text" name="season" value="{{ car.season if car else 'Verano' }}" required>
+        </label>
+
+        <label>
+            Alquileres simulados
+            <input type="number" name="rentals_count" value="{{ car.rentals_count if car else '40' }}" min="0" required>
+        </label>
+
+        <label>
+            Popularidad
+            <input type="number" name="popularity_score" value="{{ car.popularity_score if car else '85' }}" min="0" max="100" required>
+        </label>
+
+        <label class="check-label">
+            <input type="checkbox" name="available" {% if car is none or car.available %}checked{% endif %}>
+            Disponible para alquilar
+        </label>
+
+        <div class="form-actions">
+            <button class="button-neon" type="submit">{% if car %}Guardar cambios{% else %}Crear auto{% endif %}</button>
+            <a class="button-outline" href="{{ url_for('cars.list_cars') }}">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
